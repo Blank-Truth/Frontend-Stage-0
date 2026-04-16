@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+
+        <style>
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        .todo-card {
+            height: 300px;
+            width: 500px;
+            border-radius: 5px;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: #f4f4f5;
+            padding: 1.5rem;
+            color: #18181b;
+        }
+
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .priority-high {
+            height: 30px;
+            width: 90px;
+            background-color: #fee2e2;
+            color: #991b1b;
+            border-radius: 20px;
+            font-weight: bold;
+            text-align: center;
+            align-content: center;
+        }
+
+        .todo-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 1.5rem;
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e4e4e7;
+            transition: all 0.2s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .todo-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.4;
+            transition: color 0.2s, text-decoration 0.2s;
+        }
+
+        .todo-meta {
+            font-size: 0.875rem;
+            color: #52525b;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-indicator {
+            font-weight: 600;
+            color: #d97706; 
+        }
+
+        .time-remaining {
+            font-weight: 500;
+        }
+
+        .todo-description {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #3f3f46;
+        }
+
+        .todo-tags {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background-color: #f4f4f5;
+            color: #3f3f46;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid #e4e4e7;
+        }
+
+        .tag-work { background-color: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+        .tag-urgent { background-color: #ffedd5; color: #c2410c; border-color: #fed7aa; }
+
+        .todo-footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 0.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e4e4e7;
+        }
+
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            flex-basis: 70%;
+        }
+
+        .todo-checkbox {
+            width: 1.25rem;
+            height: 1.25rem;
+            cursor: pointer;
+            accent-color: #10b981;
+        }
+
+        .toggle-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #27272a;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        footer {
+            display: flex;
+        }
+
+        button {
+            width: 80px;
+            padding: 0.4rem 0.8rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            background: transparent;
+            transition: background 0.2s;
+            flex-basis: 30%;
+        }
+
+        .btn-edit {
+            background-color: #f4f4f5;
+            color: #27272a;
+            border-color: #d4d4d8;
+        }
+
+        .btn-edit:hover { background-color: #e4e4e7; }
+
+        .btn-delete {
+            background-color: #fef2f2;
+            color: #dc2626;
+            border-color: #fecaca;
+        }
+
+        .btn-delete:hover { background-color: #fee2e2; }
+
+        *:focus-visible {
+            outline: 2px solid #2563eb;
+            outline-offset: 2px;
+        }
+
+        .todo-card.completed {
+            opacity: 0.8;
+            background: #fafafa;
+        }
+
+        .todo-card.completed .todo-title {
+            text-decoration: line-through;
+            color: #71717a;
+        }
+
+        .todo-card.completed .status-indicator {
+            color: #10b981;
+        }
+
+
+    </style>
+</head>
+<body>
+    <article class="todo-card" data-testid="test-todo-card">
+        <header>
+            <h2 class="todo-title" data-testid="test-todo-title">Full-body Workout</h2>
+            <span class="priority-high" data-testid="test-todo-priority" aria-label="Priority: High">HIGH</span>
+        </header>
+            
+        <div class="todo-meta">
+            <span class="status-indicator" data-testid="test-todo-status">Pending</span>
+            <span class="meta-divider">•</span>
+            <span class="due-info">
+                Due: <time datetime="2026-04-19T18:00:00+01:00" data-testid="test-todo-due-date">Apr 19, 2026</time>
+                (<time class="time-remaining" aria-live="polite" data-testid="test-todo-time-remaining"></time>)
+            </span>
+        </div>
+
+        <p class="todo-description" data-testid="test-todo-description">
+            Train all the muscles in my body, from my chest, shoulders, biceps, triceps, back, lats, abs and legs
+        </p>
+
+        <ul class="todo-tags" role="list" data-testid="test-todo-tags">
+            <li class="tag tag-work" data-testid="test-todo-tag-work">Work</li>
+            <li class="tag tag-urgent" data-testid="test-todo-tag-urgent">Urgent</li>
+            <li class="tag tag-design">Design</li>
+        </ul>
+
+        <hr>
+
+        <footer>
+            <label class="toggle-container">
+                <input type="checkbox" class="todo-checkbox" data-testid="test-todo-complete-toggle">
+                <span class="toggle-label">Mark as complete</span>
+            </label>
+
+            <div class="action-buttons">
+                <button class="btn btn-edit" data-testid="test-todo-edit-button" aria-label="Edit Task">Edit</button>
+                <button class="btn btn-delete" data-testid="test-todo-delete-button" aria-label="Delete Task">Delete</button>
+            </div>
+        </footer>
+
+    </article>
+    <script src="index.js">
+    </script>
+</body>
+</html>
